@@ -130,3 +130,12 @@ function createSnowflake() {
 }
 
 setInterval(createSnowflake, 300);
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .catch(error => {
+                console.error("Error al registrar la aplicación:", error);
+            });
+    });
+}
